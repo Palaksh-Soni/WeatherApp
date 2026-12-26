@@ -1,6 +1,9 @@
+import 'dotenv/config';
 import express from 'express';
 import connectDb from './config/database.js';
 import authRouter from './routes/authRoutes.js';
+import MongoStore from "connect-mongo";
+import session from 'express-session';
 
 const app = express();
 
@@ -25,6 +28,23 @@ app.get("/", (req, res) => {
 });
 
 app.use(express.json());
+
+// configure sessions
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production"
+    },
+    store: MongoStore.create({
+        mongoUrl: process.env.MONGODB_URI,
+    })
+}));
+
 app.use('/api/auth', authRouter);
 
 startServer();
