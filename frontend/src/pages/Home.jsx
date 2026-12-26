@@ -3,6 +3,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import { useState } from "react";
 import {geoCodeCity, getWeatherData} from "../services/weatherApi.js";
 import "./Home.css";
+import WeatherLanding from "../components/WeatherLandings.jsx";
 
 export default function Home() {
     let [weatherData, setWeatherData] = useState(null);
@@ -32,7 +33,7 @@ export default function Home() {
                 </section>
             
                 <section className="weather-section">
-                    <WeatherWidget weatherData={weatherData} />
+                    {weatherData ?(<WeatherWidget weatherData={weatherData} />) : <WeatherLanding onCitySelect={receiveAndProcessCity} />}
                 </section>
             </div>
         </main>
