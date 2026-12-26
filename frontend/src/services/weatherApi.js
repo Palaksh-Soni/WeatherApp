@@ -16,7 +16,9 @@ async function geoCodeCity(city) {
         console.log(jsonResponse);
         return {
             lat: jsonResponse.results[0]['latitude'], 
-            long:jsonResponse.results[0]['longitude']
+            long:jsonResponse.results[0]['longitude'],
+            city: jsonResponse.results[0]['name'],
+            country: jsonResponse.results[0]['country'],
         };
     } catch(err) {
         console.log("error: ", err.message);
@@ -29,6 +31,7 @@ async function getWeatherData(lat, long) {
         const params = {
         latitude: lat,
         longitude: long,
+        timezone: "auto",
         current: "apparent_temperature,temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m,wind_direction_10m,rain,snowfall"
     };
 
@@ -39,12 +42,14 @@ async function getWeatherData(lat, long) {
         const response = await fetch(URL);
         const jsonResponse = await response.json();
         console.log(jsonResponse);
-        return jsonResponse.current;
+        return {
+            ...jsonResponse.current,
+            timezone: jsonResponse.timezone
+        };
     } catch(err) {
         console.log("error: ", err.message);
     } 
 }
-
 
 export const weatherConditions = {
     0: "Clear sky",
@@ -89,4 +94,58 @@ function weatherCondition(code){
     return weatherConditions[code] ?? "Unknown condition";
 }
 
-export {geoCodeCity, getWeatherData, weatherCondition};
+export const weatherIcons = {
+    0: { day: "☀️", night: "🌙" },
+    1: { day: "🌤️", night: "🌙" },
+    2: { day: "⛅", night: "☁️" },
+    3: "☁️",
+
+    45: "🌫️",
+    48: "🌫️",
+
+    51: "🌦️",
+    53: "🌦️",
+    55: "🌧️",
+    56: "🌧️",
+    57: "🌧️",
+
+    61: "🌧️",
+    63: "🌧️",
+    65: "🌧️",
+    66: "🌧️",
+    67: "🌧️",
+
+    71: "🌨️",
+    73: "❄️",
+    75: "❄️",
+    77: "🌨️",
+
+    80: "🌦️",
+    81: "🌧️",
+    82: "🌧️",
+
+    85: "🌨️",
+    86: "❄️",
+
+    95: "⛈️",
+    96: "⛈️",
+    97: "⛈️",
+    99: "⛈️"
+};
+
+function getWeatherIcon(code, isDay) {
+    const icon = weatherIcons[code];
+    if (typeof icon === "object") {
+        if(isDay) {
+            return icon.day;
+        }
+        else{
+            return icon.night;
+        }
+    }
+    return icon;
+}
+
+
+
+export {geoCodeCity, getWeatherData, weatherCondition, getWeatherIcon};

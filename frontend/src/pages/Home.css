@@ -1,0 +1,55 @@
+.weather-page {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #edf5ff, #f8fbff);
+    padding: 60px 20px;
+}
+
+.weather-container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.weather-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.weather-eyebrow {
+    color: #3977bc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.weather-header h1 {
+    color: #152b46;
+    font-size: 2.8rem;
+    margin: 12px 0;
+    font-weight: 750;
+}
+
+.weather-header p:last-child {
+    color: #718096;
+    font-size: 1rem;
+}
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+.weather-section {
+    display: flex;
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .weather-page {
+        padding: 35px 15px;
+    }
+
+    .weather-header h1 {
+        font-size: 2.1rem;
+    }
+}

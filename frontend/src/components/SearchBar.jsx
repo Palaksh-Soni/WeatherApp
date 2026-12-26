@@ -11,17 +11,56 @@ export default function SearchBar({receiveAndProcessCity}) {
         setCity(event.target.value);
     }
 
+    function handleSubmit(event) {
+        event.preventDefault();
+        if (!city.trim()) return;
+        receiveAndProcessCity(city.trim());
+    }
 
     return (
     <>
-        <Box
+         <Box
             component="form"
-            sx={{ '& > :not(style)': { m: 1 } }}
-            noValidate
-            autoComplete="off"
+            onSubmit={handleSubmit}
+            sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1.5,
+                width: "100%",
+                maxWidth: 500
+            }}
         >
-        <TextField id="outlined-basic" label="Search location" variant="outlined" size="small" value={city} onChange={(event) =>updateInfo(event)}/>
-        <Button variant="contained"  sx={{width:"50px",minWidth:"50px",height:"40px" }} onClick={() => {receiveAndProcessCity(city)}}><SearchIcon /></Button>
+            <TextField
+                label="Search location"
+                variant="outlined"
+                size="small"
+                value={city}
+                onChange={updateInfo}
+                fullWidth
+                sx={{
+                    backgroundColor: "#fff",
+                    borderRadius: 2,
+                    "& .MuiOutlinedInput-root": {
+                        borderRadius: 2,
+                        height: 48
+                    }
+                }}
+            />
+
+            <Button
+                type="submit"
+                variant="contained"
+                disabled={!city.trim()}
+                sx={{
+                    minWidth: 52,
+                    width: 52,
+                    height: 48,
+                    borderRadius: 2,
+                    boxShadow: "none"
+                }}
+            >
+                <SearchIcon />
+            </Button>
         </Box>
     </>
   );
