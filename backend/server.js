@@ -2,6 +2,7 @@ import 'dotenv/config';
 import express from 'express';
 import connectDb from './config/database.js';
 import authRouter from './routes/authRoutes.js';
+import locationRouter from './routes/locationRoutes.js';
 import MongoStore from "connect-mongo";
 import session from 'express-session';
 
@@ -46,5 +47,6 @@ app.use(session({
 }));
 
 app.use('/api/auth', authRouter);
+app.use('/api/locations', locationRouter);
 
 startServer();
