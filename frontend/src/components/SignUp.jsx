@@ -62,7 +62,13 @@ export default function SignUp({closeSignUp, updateUser}) {
 }
 
     return (
-    <Box component="form" sx={{ p: 2, border: '1px dashed grey' }} onSubmit={signUp} noValidate autoComplete='off'>
+        <Box
+            component="form"
+            className="auth-form"
+            onSubmit={signUp}
+            noValidate
+            autoComplete="off"
+        >
          <TextField  label="name" variant="outlined" type='text' value={name} onChange={updateUsername}/>
          <TextField  label="email" variant="outlined" type='email' value={email} onChange={updateEmail}/>
          <TextField  label="password" variant="outlined" type='password' value={password} onChange={updatePassword}/>

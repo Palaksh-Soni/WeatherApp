@@ -7,6 +7,8 @@ export default function Locations({ user, authLoading }) {
     const [locations, setLocations] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [removingId, setRemovingId] = useState(null);
+    const [removeError, setRemoveError] = useState("");
 
     useEffect(() => {
         if (authLoading) return;

@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { weatherCondition, getWeatherIcon } from '../services/weatherApi';
 import { Button } from '@mui/material';
+import { useState } from 'react';
 
 export default function LocationCard({ location, onRemove, removing }) {
     const weather = location.weatherData;

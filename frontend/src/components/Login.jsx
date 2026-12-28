@@ -55,7 +55,13 @@ export default function Login({updateUser, closeLogIn}) {
         }
     }
   return (
-    <Box component="form" sx={{ p: 2, border: '1px dashed grey' }} onSubmit={logIn} noValidate autoComplete='off'>
+    <Box
+        component="form"
+        className="auth-form"
+        onSubmit={logIn}
+        noValidate
+        autoComplete="off"
+    >
          <TextField  label="email" variant="outlined" type='email' value={email} onChange={updateEmail} required="true"/>
          <TextField  label="password" variant="outlined" type='password' value={password} onChange={updatePassword} required="true"/>
          {error && <Alert severity="error">{error}</Alert>}
