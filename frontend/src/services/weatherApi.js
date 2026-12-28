@@ -6,49 +6,57 @@ async function geoCodeCity(city) {
         language: "en",
         format: "json"
     };
-    let queryString = new URLSearchParams(params).toString();
 
+    const queryString = new URLSearchParams(params).toString();
     const URL = `https://geocoding-api.open-meteo.com/v1/search?${queryString}`;
 
-    try{
-        const response = await fetch(URL);
-        const jsonResponse = await response.json();
-        console.log(jsonResponse);
-        return {
-            lat: jsonResponse.results[0]['latitude'], 
-            long:jsonResponse.results[0]['longitude'],
-            city: jsonResponse.results[0]['name'],
-            country: jsonResponse.results[0]['country'],
-        };
-    } catch(err) {
-        console.log("error: ", err.message);
-    } 
+    const response = await fetch(URL);
+    const jsonResponse = await response.json();
+
+    if (!response.ok) {
+        throw new Error("Geocoding service unavailable.");
+    }
+
+    if (!jsonResponse.results || jsonResponse.results.length === 0) {
+        throw new Error("City not found. Check the spelling.");
+    }
+
+    return {
+        lat: jsonResponse.results[0].latitude,
+        long: jsonResponse.results[0].longitude,
+        city: jsonResponse.results[0].name,
+        country: jsonResponse.results[0].country
+    };
 }
 
 
 // fetch data
 async function getWeatherData(lat, long) {
-        const params = {
+    const params = {
         latitude: lat,
         longitude: long,
         timezone: "auto",
         current: "apparent_temperature,temperature_2m,weather_code,is_day,relative_humidity_2m,wind_speed_10m,wind_direction_10m,rain,snowfall"
     };
 
-    let queryString = new URLSearchParams(params).toString();
+    const queryString = new URLSearchParams(params).toString();
     const URL = `https://api.open-meteo.com/v1/forecast?${queryString}`;
 
-    try{
-        const response = await fetch(URL);
-        const jsonResponse = await response.json();
-        console.log(jsonResponse);
-        return {
-            ...jsonResponse.current,
-            timezone: jsonResponse.timezone
-        };
-    } catch(err) {
-        console.log("error: ", err.message);
-    } 
+    const response = await fetch(URL);
+    const jsonResponse = await response.json();
+
+    if (!response.ok) {
+        throw new Error("Weather service unavailable.");
+    }
+
+    if (!jsonResponse.current) {
+        throw new Error("Weather information unavailable.");
+    }
+
+    return {
+        ...jsonResponse.current,
+        timezone: jsonResponse.timezone
+    };
 }
 
 export const weatherConditions = {

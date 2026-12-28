@@ -9,7 +9,8 @@ import Login from "../components/Login.jsx";
 import SignUp from "../components/SignUp.jsx";
 import { useNavigate } from "react-router-dom";
 import "./Home.css";
-
+import Alert from '@mui/material/Alert';
+import CircularProgress from '@mui/material/CircularProgress';
 
 
 export default function Home({updateUser, user}) {
@@ -17,10 +18,26 @@ export default function Home({updateUser, user}) {
     const [weatherData, setWeatherData] = useState(null);
     const [login, setLogin] = useState(false);
     const [signUp, setSignUp] = useState(false);
+    const [weatherLoading, setWeatherLoading] = useState(false);
+    const [weatherError, setWeatherError] = useState("");
 
-    async function receiveAndProcessCity(city) {
+async function receiveAndProcessCity(city) {
+    setWeatherLoading(true);
+    setWeatherError("");
+
+    try {
         const location = await geoCodeCity(city);
-        const data = await getWeatherData(location.lat, location.long)
+
+        if (!location) {
+            throw new Error("City not found. Check the spelling.");
+        }
+
+        const data = await getWeatherData(location.lat, location.long);
+
+        if (!data) {
+            throw new Error("Weather information unavailable.");
+        }
+
         setWeatherData({
             ...data,
             city: location.city,
@@ -28,8 +45,13 @@ export default function Home({updateUser, user}) {
             latitude: location.lat,
             longitude: location.long
         });
-        console.log(data); 
+
+    } catch (err) {
+        setWeatherError(err.message || "Something went wrong while fetching weather.");
+    } finally {
+        setWeatherLoading(false);
     }
+}
 
     function updateLogin() {
         setLogin(true);
@@ -98,6 +120,13 @@ export default function Home({updateUser, user}) {
                 <section className="search-section">
                     <SearchBar receiveAndProcessCity={receiveAndProcessCity} />
                 </section>
+                {weatherError && (
+                <Alert severity="error" sx={{ mt: 2 }}>
+                    {weatherError}
+                </Alert>
+                )}
+
+                {weatherLoading && <CircularProgress />}
             
                 <section className="weather-section">
                     {weatherData ? 

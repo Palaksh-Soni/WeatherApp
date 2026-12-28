@@ -86,7 +86,11 @@ export default function Locations({ user, authLoading }) {
 
     }, [user, authLoading]);
 
-    async function removeLocation(id) {
+   async function removeLocation(id) {
+    setRemovingId(id);
+    setRemoveError("");
+
+    try {
         const response = await fetch(
             `http://localhost:8000/api/locations/${id}`,
             {
@@ -95,16 +99,30 @@ export default function Locations({ user, authLoading }) {
             }
         );
 
-        if (response.ok) {
-            setLocations((prevLocations) =>
-                prevLocations.filter((loc) => loc._id !== id)
-            );
+        if (!response.ok) {
+            const data = await response.json();
+            setRemoveError(data.message || "Failed to remove location");
+            return;
         }
+
+        setLocations((prevLocations) =>
+            prevLocations.filter((loc) => loc._id !== id)
+        );
+
+    } catch (err) {
+        setRemoveError("Unable to connect to the server");
+    } finally {
+        setRemovingId(null);
     }
+}
 
     return (
         <Box sx={{ maxWidth: "1100px", mx: "auto", p: 3 }}>
-
+        {removeError && (
+            <Alert severity="error" sx={{ mb: 2 }}>
+                {removeError}
+            </Alert>
+        )}
             <Typography variant="h4" sx={{ mb: 3, fontWeight: 700 }}>
                 My Locations
             </Typography>

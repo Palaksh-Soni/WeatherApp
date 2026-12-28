@@ -5,8 +5,10 @@ import Box from '@mui/material/Box';
 import { weatherCondition, getWeatherIcon } from '../services/weatherApi';
 import { Button } from '@mui/material';
 
-export default function LocationCard({ location, onRemove }) {
+export default function LocationCard({ location, onRemove, removing }) {
     const weather = location.weatherData;
+    const [removingId, setRemovingId] = useState(null);
+    const [removeError, setRemoveError] = useState("");
 
     return (
         <Card sx={{ width: "100%", maxWidth: 380, borderRadius: 3 }}>
