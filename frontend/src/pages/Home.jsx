@@ -5,9 +5,13 @@ import {geoCodeCity, getWeatherData} from "../services/weatherApi.js";
 import "./Home.css";
 import WeatherLanding from "../components/WeatherLandings.jsx";
 import AddBtn from "../components/AddBtn.jsx";
+import { Button, Modal } from "@mui/material";
+import Login from "../components/Login.jsx";
 
-export default function Home() {
-    let [weatherData, setWeatherData] = useState(null);
+export default function Home({updateUser, user}) {
+    const [weatherData, setWeatherData] = useState(null);
+    const [login, setLogin] = useState(false);
+    const [signUp, setSignUp] = useState(false);
 
     async function receiveAndProcessCity(city) {
         const location = await geoCodeCity(city);
@@ -20,8 +24,56 @@ export default function Home() {
         console.log(data); 
     }
 
+    function updateLogin() {
+        setLogin(true);
+        setSignUp(false);
+    }
+
+    function updateSignUp() {
+        setSignUp(true);
+        setLogin(false);
+    }
+    
+    async function logout() {
+        const response = await fetch("http://localhost:8000/api/auth/logout", {method: "post", credentials: "include"});
+        if(response.status === 200) {
+            updateUser(null);
+        }
+    }
+
+    function closeLogIn() {
+        setLogin(false);
+    }
+
+
     return(
         <main className="weather-page">
+            {!user?
+                <div className="buttons">
+                    <Button variant="contained" onClick={updateLogin}>Login</Button>
+                    <Button variant="contained" onClick={updateSignUp}>Sign Up</Button>
+                </div>
+                :
+                <div className="buttons">
+                    <Button variant="contained" onClick={logout}>Logout</Button>
+                </div>
+            }
+            
+            {login? (
+                <Modal open={login} onClose = {() => {setLogin(false)}}>
+                    <div className="auth-modal">
+                        <Login updateUser={updateUser} closeLogIn={closeLogIn}  />
+                    </div>
+                </Modal>
+                ) :
+            signUp? (
+                <Modal open={signUp} onClose={() => setSignUp(false)}>
+                    <div className="auth-modal">signUp</div>
+                </Modal>    
+                ) :
+                null
+            }
+
             <div className="weather-container">
                 <header className="weather-header">
                     <p className="weather-eyebrow">WEATHER DASHBOARD</p>

@@ -5,6 +5,7 @@ import authRouter from './routes/authRoutes.js';
 import locationRouter from './routes/locationRoutes.js';
 import MongoStore from "connect-mongo";
 import session from 'express-session';
+import cors from 'cors';
 
 const app = express();
 
@@ -23,10 +24,11 @@ async function startServer() {
 }
 
 
-
-app.get("/", (req, res) => {
-    res.send("Home page");
-});
+// Adds headers: Access-Control-Allow-Origin: *
+app.use(cors({
+    origin: "http://localhost:5173",
+    credentials: true
+}));
 
 app.use(express.json());
 
@@ -45,6 +47,12 @@ app.use(session({
         mongoUrl: process.env.MONGODB_URI,
     })
 }));
+
+
+app.get("/", (req, res) => {
+    res.json({message: "Home page"});
+});
+
 
 app.use('/api/auth', authRouter);
 app.use('/api/locations', locationRouter);
