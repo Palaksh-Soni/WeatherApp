@@ -23,6 +23,22 @@ async function register(req, res) {
             passwordHash: hash
         });
 
+        await new Promise((resolve, reject) => {
+            req.session.regenerate((err) => {
+                if(err) reject(err);
+                else resolve();
+            });
+        });
+
+        req.session.userId = createdUser._id;
+       
+        await new Promise((resolve, reject) => {
+            req.session.save(err => {
+            if (err) reject(err);
+                else resolve();
+            });
+        });
+
         res.status(201).json({
             message: "User registration completed",
             user: {
@@ -31,6 +47,8 @@ async function register(req, res) {
                 email: createdUser.email
             }
         }); 
+
+
     } catch(err) {
         console.log(err);
         if (err.code === 11000) {

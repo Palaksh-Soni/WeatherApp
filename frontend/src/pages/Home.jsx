@@ -7,6 +7,7 @@ import WeatherLanding from "../components/WeatherLandings.jsx";
 import AddBtn from "../components/AddBtn.jsx";
 import { Button, Modal } from "@mui/material";
 import Login from "../components/Login.jsx";
+import SignUp from "../components/SignUp.jsx";
 
 export default function Home({updateUser, user}) {
     const [weatherData, setWeatherData] = useState(null);
@@ -45,6 +46,9 @@ export default function Home({updateUser, user}) {
         setLogin(false);
     }
 
+    function closeSignUp() {
+        setSignUp(false);
+    }
 
     return(
         <main className="weather-page">
@@ -68,7 +72,9 @@ export default function Home({updateUser, user}) {
                 ) :
             signUp? (
                 <Modal open={signUp} onClose={() => setSignUp(false)}>
-                    <div className="auth-modal">signUp</div>
+                    <div className="auth-modal">
+                        <SignUp closeSignUp={closeSignUp} updateUser={updateUser}></SignUp>
+                    </div>
                 </Modal>    
                 ) :
                 null

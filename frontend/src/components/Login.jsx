@@ -36,7 +36,7 @@ export default function Login({updateUser, closeLogIn}) {
     <Box component="form" sx={{ p: 2, border: '1px dashed grey' }} onSubmit={logIn} noValidate autoComplete='off'>
          <TextField  label="email" variant="outlined" type='email' value={email} onChange={updateEmail}/>
          <TextField  label="password" variant="outlined" type='password' value={password} onChange={updatePassword}/>
-         <Button variant="contained" onClick={logIn}>login</Button>
+         <Button variant="contained" type='submit'>login</Button>
     </Box>
   );
 }
