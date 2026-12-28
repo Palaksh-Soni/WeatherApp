@@ -86,6 +86,22 @@ export default function Locations({ user, authLoading }) {
 
     }, [user, authLoading]);
 
+    async function removeLocation(id) {
+        const response = await fetch(
+            `http://localhost:8000/api/locations/${id}`,
+            {
+                method: "DELETE",
+                credentials: "include"
+            }
+        );
+
+        if (response.ok) {
+            setLocations((prevLocations) =>
+                prevLocations.filter((loc) => loc._id !== id)
+            );
+        }
+    }
+
     return (
         <Box sx={{ maxWidth: "1100px", mx: "auto", p: 3 }}>
 
@@ -118,7 +134,7 @@ export default function Locations({ user, authLoading }) {
                     {locations.map((location) => (
                         <Box key={location._id}>
                             {location.weatherData ? (
-                                <LocationCard key={location._id} location={location}/>
+                                <LocationCard key={location._id} location={location} onRemove={removeLocation}/>
                             ) : (
                                 <Alert severity="warning">
                                     Could not load weather for {location.city}.

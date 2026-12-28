@@ -1,11 +1,11 @@
-
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import { weatherCondition, getWeatherIcon } from '../services/weatherApi';
+import { Button } from '@mui/material';
 
-export default function LocationCard({ location }) {
+export default function LocationCard({ location, onRemove }) {
     const weather = location.weatherData;
 
     return (
@@ -49,6 +49,13 @@ export default function LocationCard({ location }) {
                         </Typography>
                     </>
                 )}
+                <Button
+                    variant="contained"
+                    color="error"
+                    onClick={() => onRemove(location._id)}
+                >
+                    Remove
+                </Button>
             </CardContent>
         </Card>
     );
