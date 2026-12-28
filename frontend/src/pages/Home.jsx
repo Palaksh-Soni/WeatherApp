@@ -2,14 +2,18 @@ import WeatherWidget from "../components/WeatherWidget";
 import SearchBar from "../components/SearchBar.jsx";
 import { useState } from "react";
 import {geoCodeCity, getWeatherData} from "../services/weatherApi.js";
-import "./Home.css";
 import WeatherLanding from "../components/WeatherLandings.jsx";
 import AddBtn from "../components/AddBtn.jsx";
 import { Button, Modal } from "@mui/material";
 import Login from "../components/Login.jsx";
 import SignUp from "../components/SignUp.jsx";
+import { useNavigate } from "react-router-dom";
+import "./Home.css";
+
+
 
 export default function Home({updateUser, user}) {
+    const navigate = useNavigate();
     const [weatherData, setWeatherData] = useState(null);
     const [login, setLogin] = useState(false);
     const [signUp, setSignUp] = useState(false);
@@ -20,7 +24,9 @@ export default function Home({updateUser, user}) {
         setWeatherData({
             ...data,
             city: location.city,
-            country: location.country
+            country: location.country,
+            latitude: location.lat,
+            longitude: location.long
         });
         console.log(data); 
     }
@@ -60,7 +66,9 @@ export default function Home({updateUser, user}) {
                 :
                 <div className="buttons">
                     <Button variant="contained" onClick={logout}>Logout</Button>
+                    <Button variant="contained" onClick={ () => {navigate("/locations")} }>Your locations</Button>
                 </div>
+                
             }
             
             {login? (

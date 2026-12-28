@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 import Home from "./pages/Home.jsx";
+import Location from './pages/Location.jsx';
+import {Routes, Route} from "react-router-dom";
+
 
 function App() {
     const [user, setUser] = useState(null);
@@ -28,7 +31,11 @@ function App() {
     }, []);
 
     return(
-        <Home updateUser={updateUser} user={user}/>
+        <Routes>
+            <Route path="/" element={<Home updateUser={updateUser} user={user}/>} />
+            <Route path="/locations" element={<Location user={user} authLoading={loading}/>} />
+        </Routes>
+            
     )
 }
 

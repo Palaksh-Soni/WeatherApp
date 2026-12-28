@@ -1,0 +1,55 @@
+
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
+import { weatherCondition, getWeatherIcon } from '../services/weatherApi';
+
+export default function LocationCard({ location }) {
+    const weather = location.weatherData;
+
+    return (
+        <Card sx={{ width: "100%", maxWidth: 380, borderRadius: 3 }}>
+            <CardContent>
+                <Typography variant="h6" fontWeight={700}>
+                    {location.city}, {location.country}
+                </Typography>
+
+                {weather && (
+                    <>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", my: 2 }}>
+                            <Box>
+                                <Typography variant="h3" fontWeight={700}>
+                                    {weather.temperature_2m}°C
+                                </Typography>
+                                <Typography color="text.secondary">
+                                    {weatherCondition(weather.weather_code)}
+                                </Typography>
+                            </Box>
+
+                            <Typography sx={{ fontSize: "3rem" }}>
+                                {getWeatherIcon(weather.weather_code, weather.is_day)}
+                            </Typography>
+                        </Box>
+
+                        <Typography variant="body2">
+                            Feels like: {weather.apparent_temperature}°C
+                        </Typography>
+
+                        <Typography variant="body2">
+                            Humidity: {weather.relative_humidity_2m}%
+                        </Typography>
+
+                        <Typography variant="body2">
+                            Wind: {weather.wind_speed_10m} km/h
+                        </Typography>
+
+                        <Typography variant="body2">
+                            Rain: {weather.rain} mm
+                        </Typography>
+                    </>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
